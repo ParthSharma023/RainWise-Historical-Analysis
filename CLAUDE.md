@@ -4,7 +4,7 @@
 **What:** Static HTML rebuild of the RainWise Smart Rainfall Intelligence Power BI report for Houston Water / COH Wastewater Infrastructure Planning.  
 **Measures:** Near-realtime HCFCD daily rainfall per gage, wet weather SSO (sanitary sewer overflow) event correlation with 2-day antecedent rainfall, historical frequency analysis, and RainClass trend tracking.  
 **Users:** Houston Water Wastewater Operations, Planning & Compliance teams (WWTP operators, planners, regulatory staff).  
-**Output:** `file://` compatible — opens by double-clicking on a network drive (E drive). No server, no build step, no npm. Vanilla JS + Chart.js 4.4.0 via CDN.  
+**Output:** `file://` compatible — opens by double-clicking on a network drive (E drive). No server, no npm. Vanilla JS + Chart.js 4.4.0 via CDN. Python build step is acceptable for pre-processing data files.  
 **Theme:** Dark (`styles.css` canonical dark theme — do not edit).
 
 ---
