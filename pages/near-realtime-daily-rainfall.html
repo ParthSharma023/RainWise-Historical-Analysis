@@ -839,10 +839,7 @@ function renderHeatmap(indices) {
   }
 
   // dates[] is newest-first, so ascending index = newest-first
-  const allDateIdxs = [...dateSet].sort((a, b) => a - b);
-  const MAX_ROWS = selYMs.size ? Infinity : 90;
-  const truncated = allDateIdxs.length > MAX_ROWS;
-  const sortedDateIdxs = truncated ? allDateIdxs.slice(0, MAX_ROWS) : allDateIdxs;
+  const sortedDateIdxs = [...dateSet].sort((a, b) => a - b);
   const sortedGageIdxs = [...gageSet].sort((a, b) => gageIds[a] - gageIds[b]);
 
   // Title
@@ -886,11 +883,6 @@ function renderHeatmap(indices) {
   }
 
   html += `</tbody></table>`;
-  if (truncated) {
-    html += `<div style="padding:5px 12px;font-size:11px;color:#6a8aaa;background:#0f1e2e;border-top:1px solid rgba(139,175,214,0.14);">
-      Showing most recent ${MAX_ROWS} of ${allDateIdxs.length.toLocaleString()} days — select <b>Year-Mon</b> to see all
-    </div>`;
-  }
   html += `<div class="heatmap-legend">
     ${Object.entries(CAT_COLOR).map(([c, col]) => `<span class="heatmap-legend-item"><span class="heatmap-legend-swatch" style="background:${col};"></span>${c}</span>`).join('')}
   </div>`;
