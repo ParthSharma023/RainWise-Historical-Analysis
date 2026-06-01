@@ -811,16 +811,6 @@ function renderHeatmap(indices) {
   const inner = document.getElementById('heatmapInner');
   const titleEl = document.getElementById('hmTitle');
 
-  // Placeholder when no meaningful filter set
-  if (!selYMs.size && !selGages.size && !hasMapSelections()) {
-    titleEl.textContent = 'Daily Rainfall by Gage — All Gages';
-    inner.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px;color:#6a8aaa;">
-      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#3a5a7a" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
-      <div style="font-size:13px;color:#8aaccc;">Select <b style="color:#b4c0d0;">Year-Mon</b> or <b style="color:#b4c0d0;">Gage</b> to view daily data</div>
-      <div style="font-size:11px;color:#4a6a8a;">Unfiltered view spans ${DAILY_META.dates.length.toLocaleString()}+ date rows</div>
-    </div>`;
-    return;
-  }
 
   const { di, gi, ri, ci } = packed;
   const dates  = DAILY_META.dates;
@@ -849,7 +839,10 @@ function renderHeatmap(indices) {
   }
 
   // dates[] is newest-first, so ascending index = newest-first
-  const sortedDateIdxs = [...dateSet].sort((a, b) => a - b);
+  const allDateIdxs = [...dateSet].sort((a, b) => a - b);
+  const MAX_ROWS = selYMs.size ? Infinity : 90;
+  const truncated = allDateIdxs.length > MAX_ROWS;
+  const sortedDateIdxs = truncated ? allDateIdxs.slice(0, MAX_ROWS) : allDateIdxs;
   const sortedGageIdxs = [...gageSet].sort((a, b) => gageIds[a] - gageIds[b]);
 
   // Title
@@ -892,8 +885,13 @@ function renderHeatmap(indices) {
     html += '</tr>';
   }
 
-  html += `</tbody></table>
-  <div class="heatmap-legend">
+  html += `</tbody></table>`;
+  if (truncated) {
+    html += `<div style="padding:5px 12px;font-size:11px;color:#6a8aaa;background:#0f1e2e;border-top:1px solid rgba(139,175,214,0.14);">
+      Showing most recent ${MAX_ROWS} of ${allDateIdxs.length.toLocaleString()} days — select <b>Year-Mon</b> to see all
+    </div>`;
+  }
+  html += `<div class="heatmap-legend">
     ${Object.entries(CAT_COLOR).map(([c, col]) => `<span class="heatmap-legend-item"><span class="heatmap-legend-swatch" style="background:${col};"></span>${c}</span>`).join('')}
   </div>`;
 
